@@ -155,13 +155,19 @@
   .cert small{display:block;font-size:12.5px;color:var(--muted);margin:0 4px 4px}
 
   /* trust */
-  .trust{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-  .tbox{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:30px}
-  .tbox h3{font-size:18px;margin-bottom:6px}
-  .tbox p{color:var(--muted);font-size:15px;margin-bottom:20px}
-  .names{display:flex;flex-wrap:wrap;gap:10px}
-  .name{padding:12px 18px;border-radius:12px;background:var(--paper);border:1px solid var(--line);font-weight:800;font-size:16px;letter-spacing:-.01em}
-  a.name:hover{border-color:var(--green);color:var(--green-d)}
+  .logos{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .logo{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--line);transition:transform .3s,box-shadow .3s}
+  .logo:hover{transform:translateY(-5px);box-shadow:0 22px 44px -26px rgba(0,0,0,.45)}
+  .logo img{position:absolute;inset:18px;width:calc(100% - 36px);height:calc(100% - 36px);object-fit:contain}
+  .logo.full{border:0}
+  .logo.full img{inset:0;width:100%;height:100%;object-fit:cover}
+  .logo.pad-s img{inset:10px;width:calc(100% - 20px);height:calc(100% - 20px)}
+  .partner{grid-column:span 2;aspect-ratio:auto;min-height:130px;background:var(--ink);border-color:var(--ink);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px 28px;text-align:left}
+  .partner b{display:block;font:700 24px/1.2 var(--head);color:var(--lime)}
+  .partner small{color:#a9b3ae;font-size:14px}
+  .partner .go{width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.2);display:grid;place-items:center;flex:none}
+  .partner .go svg{width:20px;height:20px}
+  .trust-note{margin-top:18px;color:var(--muted);font-size:14.5px}
 
   /* portfolio */
   .soon{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;background:var(--white);border:2px dashed var(--line);border-radius:var(--radius);padding:28px 30px}
@@ -205,7 +211,8 @@
   }
   @media (max-width:860px){
     .hero{padding-top:130px}
-    .hero-grid,.about,.contact,.trust{grid-template-columns:1fr}
+    .hero-grid,.about,.contact{grid-template-columns:1fr}
+    .logos{grid-template-columns:repeat(2,1fr)}
     .drawing{max-width:540px;margin:0 auto;width:100%}
     .portrait{max-width:420px}
     nav .btn-green{display:none}
@@ -471,28 +478,19 @@
       <div class="head reveal">
         <span class="kicker">Досвід</span>
         <h2>Нам довіряли проектування</h2>
+        <p class="sub">Виконували проектні роботи для об'єктів відомих компаній і мереж, а в Івано-Франківську працюємо разом з надійними партнерами.</p>
       </div>
-      <div class="trust">
-        <div class="tbox reveal">
-          <h3>Об'єкти для компаній і мереж</h3>
-          <p>Виконували проектні роботи для об'єктів цих компаній.</p>
-          <div class="names">
-            <span class="name">Нова Пошта</span>
-            <span class="name">ПриватБанк</span>
-            <span class="name">Multiplex</span>
-            <span class="name">Filmax</span>
-            <span class="name">LuxWash</span>
-            <span class="name">Coffee Panda</span>
-          </div>
-        </div>
-        <div class="tbox reveal">
-          <h3>Партнери в Івано-Франківську</h3>
-          <p>Співпрацюємо з місцевими командами, щоб закривати задачі замовника повністю.</p>
-          <div class="names">
-            <span class="name">baza19</span>
-            <a class="name" href="https://www.instagram.com/dima_prudov/" target="_blank" rel="noopener">Дмитро Прудов</a>
-          </div>
-        </div>
+      <div class="logos reveal">
+        <div class="logo full"><img src="img/clients/novaposhta.png" alt="Нова Пошта" loading="lazy"></div>
+        <div class="logo"><img src="img/clients/privatbank.png" alt="ПриватБанк" loading="lazy"></div>
+        <div class="logo full"><img src="img/clients/multiplex.png" alt="Multiplex" loading="lazy"></div>
+        <div class="logo" style="background:#000;border-color:#000"><img src="img/clients/filmax.png" alt="Filmax" loading="lazy"></div>
+        <div class="logo full"><img src="img/clients/luxwash.png" alt="LuxWash" loading="lazy"></div>
+        <div class="logo pad-s"><img src="img/clients/coffeepanda.png" alt="Coffee Panda" loading="lazy"></div>
+        <div class="logo"><img src="img/clients/karbonit.png" alt="KARBONIT" loading="lazy"></div>
+        <div class="logo pad-s"><img src="img/clients/shag.png" alt="Комп'ютерна академія ШАГ" loading="lazy"></div>
+        <div class="logo partner"><div><small>Партнер · Івано-Франківськ</small><b>baza19</b></div></div>
+        <a class="logo partner" href="https://www.instagram.com/dima_prudov/" target="_blank" rel="noopener"><div><small>Партнер · Івано-Франківськ</small><b>Дмитро Прудов</b></div><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
       </div>
     </div>
   </section>
