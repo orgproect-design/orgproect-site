@@ -154,6 +154,17 @@
   .cert span{display:block;font-size:13.5px;font-weight:700;margin:10px 4px 2px;line-height:1.35}
   .cert small{display:block;font-size:12.5px;color:var(--muted);margin:0 4px 4px}
 
+  /* slogan */
+  .slogan{position:relative;background:var(--lime);padding:90px 0;overflow:hidden;isolation:isolate}
+  .slogan::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(29,35,38,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(29,35,38,.08) 1px,transparent 1px);background-size:32px 32px}
+  .slogan svg.lines{position:absolute;right:-40px;top:50%;transform:translateY(-50%);width:420px;height:auto;opacity:.22;z-index:-1}
+  .slogan blockquote{font:800 clamp(28px,4.4vw,56px)/1.12 var(--head);letter-spacing:-.02em;color:var(--ink);max-width:1000px}
+  .slogan blockquote span{display:block;color:#fff;text-shadow:0 2px 0 rgba(29,35,38,.12)}
+  .slogan blockquote .q{color:rgba(29,35,38,.35)}
+  .slogan .sign{margin-top:26px;display:flex;align-items:center;gap:14px;font-weight:700;color:var(--ink)}
+  .slogan .sign::before{content:"";width:40px;height:2px;background:var(--ink)}
+  footer .tagline{display:block;color:#c3cbc5;font-style:italic;margin-bottom:6px}
+
   /* trust */
   .logos{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
   .logo{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--line);transition:transform .3s,box-shadow .3s}
@@ -474,6 +485,15 @@
     </div>
   </section>
 
+  <!-- SLOGAN -->
+  <section class="slogan" aria-label="Слоган">
+    <svg class="lines" viewBox="0 0 400 300" fill="none" stroke="#1d2326" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M10 200 L200 60 L390 200"/><path d="M40 290 V180 M360 290 V180 M120 290 V140 M280 290 V140"/><path d="M0 290 H400"/><circle cx="200" cy="140" r="26"/></svg>
+    <div class="wrap reveal">
+      <blockquote><span class="q">«</span>Ми знаємо, як виглядає Ваше майбутнє,<span>ми його проектуємо!<span class="q" style="display:inline">»</span></span></blockquote>
+      <div class="sign">Олег Яновський, ОРГПРОЕКТ</div>
+    </div>
+  </section>
+
   <!-- TRUST -->
   <section id="trust" class="grid-bg">
     <div class="wrap">
@@ -546,7 +566,7 @@
 <footer>
   <div class="wrap">
     <img class="flogo" src="img/logo-fop.png" alt="ФОП Яновський О.С." width="900" height="243">
-    <span><a href="tel:+380506236017">+38 (050) 623-60-17</a> · <a href="mailto:orgproect@gmail.com">orgproect@gmail.com</a><br>© <span id="y"></span> ОРГПРОЕКТ · ФОП Яновський О.С. · Івано-Франківськ</span>
+    <span><span class="tagline">«Ми знаємо, як виглядає Ваше майбутнє, ми його проектуємо!»</span><a href="tel:+380506236017">+38 (050) 623-60-17</a> · <a href="mailto:orgproect@gmail.com">orgproect@gmail.com</a><br>© <span id="y"></span> ОРГПРОЕКТ · ФОП Яновський О.С. · Івано-Франківськ</span>
   </div>
 </footer>
 
