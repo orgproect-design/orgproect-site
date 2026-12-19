@@ -166,14 +166,17 @@
   footer .tagline{display:block;color:#c3cbc5;font-style:italic;margin-bottom:6px}
 
   /* trust */
-  .logos{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .logos{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+  .logos .logo{flex:0 0 calc((100% - 64px)/5)}
+  .partners{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+  .logo svg.atb{position:absolute;inset:18px;width:calc(100% - 36px);height:calc(100% - 36px)}
   .logo{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--line);transition:transform .3s,box-shadow .3s}
   .logo:hover{transform:translateY(-5px);box-shadow:0 22px 44px -26px rgba(0,0,0,.45)}
   .logo img{position:absolute;inset:18px;width:calc(100% - 36px);height:calc(100% - 36px);object-fit:contain}
   .logo.full{border:0}
   .logo.full img{inset:0;width:100%;height:100%;object-fit:cover}
   .logo.pad-s img{inset:10px;width:calc(100% - 20px);height:calc(100% - 20px)}
-  .partner{grid-column:span 2;aspect-ratio:auto;min-height:130px;background:var(--ink);border-color:var(--ink);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px 28px;text-align:left}
+  .partner{aspect-ratio:auto;min-height:130px;background:var(--ink);border-color:var(--ink);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px 28px;text-align:left}
   .partner b{display:block;font:700 24px/1.2 var(--head);color:var(--lime)}
   .partner .ptxt{flex:1}
   .logo.partner img.plogo{position:static;inset:auto;width:84px;height:84px;border-radius:50%;flex:none;box-shadow:0 0 0 2px rgba(143,209,42,.35)}
@@ -211,10 +214,6 @@
   .lb .x{top:16px;right:16px}
   .lb .pv{left:14px;top:50%;transform:translateY(-50%)}
   .lb .nx{right:14px;top:50%;transform:translateY(-50%)}
-  .logo.feat{grid-column:span 2;grid-row:span 2;aspect-ratio:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-decoration:none;color:var(--ink)}
-  .logo.feat svg{width:min(78%,300px);height:auto}
-  .logo.feat small{color:var(--muted);font-size:14.5px;text-align:center}
-  .logo.feat small b{color:var(--green-d)}
   .soon{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;background:var(--white);border:2px dashed var(--line);border-radius:var(--radius);padding:28px 30px}
   .soon p{color:var(--muted);max-width:640px}
   .soon b{color:var(--ink);font-size:18px;display:block;margin-bottom:4px}
@@ -257,7 +256,8 @@
   @media (max-width:860px){
     .hero{padding-top:130px}
     .hero-grid,.about,.contact{grid-template-columns:1fr}
-    .logos{grid-template-columns:repeat(2,1fr)}
+    .logos .logo{flex-basis:calc((100% - 16px)/2)}
+    .partners{grid-template-columns:1fr}
     .works{grid-template-columns:1fr}
     .lb{padding:60px 10px 20px}
     .lb .pv,.lb .nx{top:auto;bottom:14px;transform:none}
@@ -539,7 +539,7 @@
         <p class="sub">Виконували проектні роботи для об'єктів відомих компаній і мереж, а в Івано-Франківську працюємо разом з надійними партнерами.</p>
       </div>
       <div class="logos reveal">
-        <a class="logo feat" href="#works"><svg viewBox="0 0 300 110" role="img" aria-label="АТБ-Маркет"><rect x="1" y="5" width="149" height="94" rx="16" fill="#fff" stroke="#e1e4de" stroke-width="2"/><text x="75" y="76" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="62" fill="#c8102e">АТБ</text><rect x="150" y="26" width="146" height="64" rx="10" fill="#1d2326"/><text x="223" y="71" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="38" fill="#fff">маркет</text></svg><small>Реконструкція будівлі під магазин АТБ — <b>дивіться в портфоліо</b></small></a>
+        <div class="logo"><svg class="atb" viewBox="0 0 240 110" role="img" aria-label="АТБ"><rect x="20" y="8" width="200" height="94" rx="20" fill="#fff" stroke="#d6001c" stroke-width="6"/><text x="120" y="81" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="68" fill="#d6001c" letter-spacing="2">АТБ</text></svg></div>
         <div class="logo full"><img src="img/clients/novaposhta.png" alt="Нова Пошта" loading="lazy"></div>
         <div class="logo"><img src="img/clients/privatbank.png" alt="ПриватБанк" loading="lazy"></div>
         <div class="logo full"><img src="img/clients/multiplex.png" alt="Multiplex" loading="lazy"></div>
@@ -548,8 +548,10 @@
         <div class="logo pad-s"><img src="img/clients/coffeepanda.png" alt="Coffee Panda" loading="lazy"></div>
         <div class="logo"><img src="img/clients/karbonit.png" alt="KARBONIT" loading="lazy"></div>
         <div class="logo pad-s"><img src="img/clients/shag.png" alt="Комп'ютерна академія ШАГ" loading="lazy"></div>
-        <a class="logo partner" href="https://www.instagram.com/baza19.design/" target="_blank" rel="noopener"><img class="plogo" src="img/clients/baza19.png" alt="baza19" width="240" height="240" loading="lazy"><div class="ptxt"><small>Партнер · Івано-Франківськ</small><b>baza19</b></div><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
-        <a class="logo partner" href="https://www.instagram.com/dima_prudov/" target="_blank" rel="noopener"><img class="plogo" src="img/clients/prudov.png" alt="Prudov Design — Дмитро Прудов" width="240" height="240" loading="lazy"><div class="ptxt"><small>Партнер · Івано-Франківськ</small><b>Дмитро Прудов</b></div><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+      </div>
+      <div class="partners reveal">
+        <a class="logo partner" href="https://www.instagram.com/baza19.design/" target="_blank" rel="noopener"><img class="plogo" src="img/clients/baza19.png" alt="baza19" width="240" height="240" loading="lazy"><div class="ptxt"><b>baza19</b></div><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+        <a class="logo partner" href="https://www.instagram.com/dima_prudov/" target="_blank" rel="noopener"><img class="plogo" src="img/clients/prudov.png" alt="Prudov Design — Дмитро Прудов" width="240" height="240" loading="lazy"><div class="ptxt"><b>Дмитро Прудов</b></div><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
       </div>
     </div>
   </section>
