@@ -183,6 +183,38 @@
   .trust-note{margin-top:18px;color:var(--muted);font-size:14.5px}
 
   /* portfolio */
+  .works{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .work{display:flex;flex-direction:column;background:var(--white);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;cursor:pointer;text-align:left;font:inherit;color:inherit;padding:0;transition:transform .3s,box-shadow .3s}
+  .work:hover{transform:translateY(-6px);box-shadow:0 26px 50px -28px rgba(0,0,0,.5)}
+  .work .cover{position:relative;aspect-ratio:4/3;overflow:hidden;background:#dfe3dc}
+  .work .cover img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+  .work:hover .cover img{transform:scale(1.06)}
+  .work .cat{position:absolute;left:14px;top:14px;background:var(--ink);color:var(--lime);font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:6px 11px;border-radius:999px}
+  .work .cnt{position:absolute;right:14px;bottom:14px;display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.92);color:var(--ink);font-size:13.5px;font-weight:700;padding:6px 11px;border-radius:999px}
+  .work .cnt svg{width:16px;height:16px}
+  .work .body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .work h3{font:700 19px/1.3 var(--head);margin:0}
+  .work .loc{color:var(--muted);font-size:14.5px}
+  .work .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+  .work .tags span{font-size:12.5px;font-weight:600;background:#eef3e6;color:var(--green-d);padding:5px 10px;border-radius:8px}
+  .works-cta{margin-top:30px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:var(--white);border:2px dashed var(--line);border-radius:var(--radius);padding:24px 28px}
+  .works-cta p{color:var(--muted);max-width:640px;margin:0}
+  .works-cta b{color:var(--ink);display:block;font-size:17px;margin-bottom:2px}
+  .lb{position:fixed;inset:0;z-index:200;background:rgba(14,18,20,.94);display:none;flex-direction:column;align-items:center;justify-content:center;padding:60px 70px 24px}
+  .lb.open{display:flex}
+  .lb img{max-width:100%;max-height:calc(100vh - 150px);border-radius:10px;object-fit:contain;box-shadow:0 30px 80px -30px #000}
+  .lb .cap{color:#e8ece6;margin-top:16px;text-align:center;font-size:15px;max-width:900px}
+  .lb .cap b{color:var(--lime);font-weight:700}
+  .lb button{position:absolute;background:rgba(255,255,255,.1);border:0;color:#fff;width:52px;height:52px;border-radius:50%;cursor:pointer;display:grid;place-items:center;transition:background .2s}
+  .lb button:hover{background:var(--green)}
+  .lb button svg{width:24px;height:24px}
+  .lb .x{top:16px;right:16px}
+  .lb .pv{left:14px;top:50%;transform:translateY(-50%)}
+  .lb .nx{right:14px;top:50%;transform:translateY(-50%)}
+  .logo.feat{grid-column:span 2;grid-row:span 2;aspect-ratio:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-decoration:none;color:var(--ink)}
+  .logo.feat svg{width:min(78%,300px);height:auto}
+  .logo.feat small{color:var(--muted);font-size:14.5px;text-align:center}
+  .logo.feat small b{color:var(--green-d)}
   .soon{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;background:var(--white);border:2px dashed var(--line);border-radius:var(--radius);padding:28px 30px}
   .soon p{color:var(--muted);max-width:640px}
   .soon b{color:var(--ink);font-size:18px;display:block;margin-bottom:4px}
@@ -226,6 +258,9 @@
     .hero{padding-top:130px}
     .hero-grid,.about,.contact{grid-template-columns:1fr}
     .logos{grid-template-columns:repeat(2,1fr)}
+    .works{grid-template-columns:1fr}
+    .lb{padding:60px 10px 20px}
+    .lb .pv,.lb .nx{top:auto;bottom:14px;transform:none}
     .drawing{max-width:540px;margin:0 auto;width:100%}
     .portrait{max-width:420px}
     nav .btn-green{display:none}
@@ -242,6 +277,7 @@
     .btn{width:100%}
     footer{padding-bottom:96px}
   }
+  @media (max-width:1100px) and (min-width:721px){.works{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
@@ -503,6 +539,7 @@
         <p class="sub">Виконували проектні роботи для об'єктів відомих компаній і мереж, а в Івано-Франківську працюємо разом з надійними партнерами.</p>
       </div>
       <div class="logos reveal">
+        <a class="logo feat" href="#works"><svg viewBox="0 0 300 110" role="img" aria-label="АТБ-Маркет"><rect x="1" y="5" width="149" height="94" rx="16" fill="#fff" stroke="#e1e4de" stroke-width="2"/><text x="75" y="76" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="62" fill="#c8102e">АТБ</text><rect x="150" y="26" width="146" height="64" rx="10" fill="#1d2326"/><text x="223" y="71" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="38" fill="#fff">маркет</text></svg><small>Реконструкція будівлі під магазин АТБ — <b>дивіться в портфоліо</b></small></a>
         <div class="logo full"><img src="img/clients/novaposhta.png" alt="Нова Пошта" loading="lazy"></div>
         <div class="logo"><img src="img/clients/privatbank.png" alt="ПриватБанк" loading="lazy"></div>
         <div class="logo full"><img src="img/clients/multiplex.png" alt="Multiplex" loading="lazy"></div>
@@ -523,11 +560,12 @@
       <div class="head reveal">
         <span class="kicker">Роботи</span>
         <h2>Вибрані проекти</h2>
-        <p class="sub">Візуалізації та фрагменти документації з реальних об'єктів.</p>
+        <p class="sub">Реальні об'єкти: від 3D-візуалізації на стадії проекту до будівельного майданчика. Натисніть на картку, щоб переглянути фото.</p>
       </div>
-      <div class="soon reveal">
-        <div><b>Портфоліо оновлюється</b><p>Найближчим часом тут з'являться візуалізації та приклади робочої документації. Хочете подивитися приклади вже зараз — напишіть, надішлю роботи, схожі на ваш об'єкт.</p></div>
-        <a class="btn btn-green" href="https://t.me/yan_oleg" target="_blank" rel="noopener">Попросити приклади</a>
+      <div class="works reveal" id="worksGrid"></div>
+      <div class="works-cta reveal">
+        <div><b>Маєте схожий об'єкт?</b><p>Покажу більше прикладів документації та розповім, як ми вели подібні проекти — від генплану до введення в експлуатацію.</p></div>
+        <a class="btn btn-green" href="https://t.me/yan_oleg" target="_blank" rel="noopener">Обговорити проект</a>
       </div>
     </div>
   </section>
@@ -572,6 +610,53 @@
 
 <a class="float-tg" href="https://t.me/yan_oleg" target="_blank" rel="noopener" aria-label="Написати в Telegram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1-1 .2-1.5L20.5 2.9c.9-.3 1.6.2 1.4 1.4z"/></svg></a>
 
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Перегляд фото">
+  <button class="x" aria-label="Закрити"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <button class="pv" aria-label="Попереднє фото"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <img alt="">
+  <div class="cap"></div>
+  <button class="nx" aria-label="Наступне фото"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+
+<script>
+  const W = [
+    {t:"Виробничий комплекс автомобільних рідин", l:"с. Павшино, Закарпатська обл.", c:"Промисловість", tags:["Генплан","Робочий проект","Будівництво"], cover:1,
+     i:[["pavshyno-3d","3D-вид комплексу (стадія РП)"],["pavshyno-1","Монтаж металокаркаса"],["pavshyno-2","Виробничий цех — готова підлога"],["pavshyno-3","Монтаж антресолі всередині цеху"]]},
+    {t:"Завод розливу мінеральної води", l:"Виробничий корпус з адміністративним блоком", c:"Промисловість", tags:["Генплан","Візуалізація","Збудовано"],
+     i:[["voda-1","Візуалізація: адмінкорпус і виробництво"],["voda-4","Збудований виробничий корпус"],["voda-3","Під'їзд і благоустрій території"],["voda-2","Вигляд з дороги"]]},
+    {t:"Мультифункціональний центр Другетів", l:"урочище «Старий Дренаж», с. Холмок", c:"Промисловість", tags:["Генплан","Робочий проект","Будівництво"], cover:3,
+     i:[["druget-3d","3D-вид будівлі (стадія РП)"],["druget-1","Монтаж збірного залізобетонного каркаса"],["druget-2","Фундаменти та колони"],["druget-3","Монтаж ригелів краном"]]},
+    {t:"Комплекс складських будівель", l:"с. Холмок, Ужгородський р-н", c:"Логістика", tags:["Генплан території","Візуалізація"],
+     i:[["sklady-1","Загальний вигляд комплексу"],["sklady-3","Вигляд з боку залізниці"],["sklady-2","Генплан у 3D — вигляд зверху"]]},
+    {t:"Склад для зберігання фундука", l:"Складська будівля з металевим навісом", c:"Агро · склад", tags:["Генплан","Склад з навісом","Збудовано"],
+     i:[["gorikh-1","Складська будівля з навісом"],["gorikh-2","Металевий навіс з фермами"],["gorikh-3","Вигляд з висоти"]]},
+    {t:"Реконструкція будівлі під магазин АТБ", l:"колишній магазин автозапчастин, СТО та їдальня", c:"Комерція", tags:["Реконструкція","3D-вид","Будівництво"],
+     i:[["atb-3d","Візуалізація головного фасаду"],["atb-3d-2","Візуалізація торця будівлі"],["atb-1","Монтаж металоконструкцій другого світла"],["atb-2","Хід реконструкції"]]}
+  ];
+  const cam = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg>';
+  const grid = document.getElementById('worksGrid');
+  W.forEach((w, k) => {
+    const b = document.createElement('button');
+    b.className = 'work'; b.type = 'button';
+    b.innerHTML = `<div class="cover"><img src="img/works/${w.i[w.cover||0][0]}.jpg" alt="${w.t}" loading="lazy"><span class="cat">${w.c}</span><span class="cnt">${cam}${w.i.length} фото</span></div>
+      <div class="body"><h3>${w.t}</h3><div class="loc">${w.l}</div><div class="tags">${w.tags.map(x => `<span>${x}</span>`).join('')}</div></div>`;
+    b.onclick = () => openLb(k, w.cover||0);
+    grid.appendChild(b);
+  });
+  const lb = document.getElementById('lb'), li = lb.querySelector('img'), lc = lb.querySelector('.cap');
+  let P = 0, I = 0;
+  function show() { const w = W[P], im = w.i[I]; li.src = `img/works/${im[0]}.jpg`; li.alt = im[1]; lc.innerHTML = `<b>${w.t}</b> · ${im[1]} · ${I+1}/${w.i.length}`; }
+  function openLb(p, i) { P = p; I = i; show(); lb.classList.add('open'); document.body.style.overflow = 'hidden'; }
+  function closeLb() { lb.classList.remove('open'); document.body.style.overflow = ''; }
+  const step = d => { I = (I + d + W[P].i.length) % W[P].i.length; show(); };
+  lb.querySelector('.x').onclick = closeLb;
+  lb.querySelector('.pv').onclick = e => { e.stopPropagation(); step(-1); };
+  lb.querySelector('.nx').onclick = e => { e.stopPropagation(); step(1); };
+  lb.onclick = e => { if (e.target === lb) closeLb(); };
+  addEventListener('keydown', e => { if (!lb.classList.contains('open')) return; if (e.key === 'Escape') closeLb(); if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
+  let x0 = null; lb.addEventListener('touchstart', e => x0 = e.touches[0].clientX, {passive:true});
+  lb.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1); x0 = null; });
+</script>
 <script>
   document.getElementById('y').textContent = new Date().getFullYear();
   const header = document.querySelector('header');
