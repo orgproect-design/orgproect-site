@@ -58,7 +58,7 @@
   .hero-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
   .kicker{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--green-d)}
   .kicker::before{content:"";width:28px;height:2px;background:var(--green);flex:none}
-  h1{font-family:var(--head);font-weight:800;font-size:clamp(34px,5vw,62px);line-height:1.08;letter-spacing:-.02em;margin:20px 0 22px}
+  h1{font-family:var(--head);font-weight:800;font-size:clamp(30px,3.6vw,46px);line-height:1.12;letter-spacing:-.02em;margin:20px 0 22px}
   h1 em{font-style:normal;color:var(--green)}
   .lead{font-size:19px;color:var(--muted);max-width:580px}
   .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
@@ -66,6 +66,9 @@
   .fact{display:flex;align-items:center;gap:10px;padding:10px 16px;background:var(--white);border:1px solid var(--line);border-radius:12px;font-weight:600;font-size:15px}
   .fact svg{width:20px;height:20px;color:var(--green);flex:none}
 
+  .hero-slogan{margin:0 0 26px;padding:6px 0 6px 22px;border-left:4px solid var(--green);position:relative}
+  .hero-slogan p{margin:0;font:700 clamp(19px,1.9vw,25px)/1.35 var(--head);color:var(--ink);letter-spacing:-.01em}
+  .hero-slogan em{font-style:normal;color:var(--green)}
   /* drawing */
   .drawing svg{width:100%;height:auto;overflow:visible}
   .drawing .l{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.4s ease forwards}
@@ -322,7 +325,9 @@
         </div>
       </div>
 
-      <div class="drawing reveal" aria-hidden="true">
+      <div class="hero-side reveal">
+      <blockquote class="hero-slogan"><p>Ми знаємо, як виглядає Ваше майбутнє, <em>ми його проектуємо!</em></p></blockquote>
+      <div class="drawing" aria-hidden="true">
         <svg viewBox="0 0 560 450">
           <!-- ground -->
           <path class="l thin" d="M20 360 H540" style="animation-delay:.1s"/>
@@ -367,6 +372,7 @@
           <text class="dim" x="528" y="344" text-anchor="middle" style="animation-delay:2.2s">±0.000</text>
           <text class="dim" x="180" y="160" text-anchor="middle" style="animation-delay:2.3s">L = 24 000</text>
         </svg>
+      </div>
       </div>
     </div>
   </section>
@@ -536,7 +542,7 @@
       <div class="head reveal">
         <span class="kicker">Досвід</span>
         <h2>Нам довіряли проектування</h2>
-        <p class="sub">Виконували проектні роботи для об'єктів відомих компаній і мереж, а в Івано-Франківську працюємо разом з надійними партнерами.</p>
+        <p class="sub">Виконували проектні роботи для об'єктів відомих компаній і мереж.</p>
       </div>
       <div class="logos reveal">
         <div class="logo"><svg class="atb" viewBox="0 0 240 110" role="img" aria-label="АТБ"><rect x="20" y="8" width="200" height="94" rx="20" fill="#fff" stroke="#d6001c" stroke-width="6"/><text x="120" y="81" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="68" fill="#d6001c" letter-spacing="2">АТБ</text></svg></div>
