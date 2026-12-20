@@ -277,6 +277,15 @@
   }
   @media (max-width:1100px) and (min-width:861px){.partners{grid-template-columns:1fr 1fr 1fr}}
   @media (max-width:1100px) and (min-width:721px){.works{grid-template-columns:repeat(2,1fr)}}
+  /* side rails: steel truss */
+  @media (min-width:1100px){
+    body{padding:0 64px}
+    header{left:64px;right:64px}
+    .float-tg{right:84px}
+    body::before,body::after{content:"";position:fixed;top:0;bottom:0;width:64px;z-index:70;background:#1d2326 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='80'><g fill='none' stroke='%238fd12a' stroke-width='2' stroke-linejoin='round'><path d='M12 0V80M52 0V80'/><path d='M12 0L52 40L12 80M12 40H52' stroke-opacity='.75'/></g><circle cx='12' cy='40' r='2.6' fill='%238fd12a'/><circle cx='52' cy='40' r='2.6' fill='%238fd12a'/></svg>") repeat-y;pointer-events:none}
+    body::before{left:0}
+    body::after{right:0}
+  }
 </style>
 </head>
 <body>
