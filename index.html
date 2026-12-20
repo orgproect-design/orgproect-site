@@ -90,20 +90,16 @@
   .sub{color:var(--muted);font-size:18px}
 
   /* objects */
-  .objects{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:20px}
+  .objects{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
   .obj{border-radius:22px;padding:34px 30px;background:var(--white);border:1px solid var(--line);position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s}
   .obj:hover{transform:translateY(-6px);box-shadow:0 26px 50px -30px rgba(0,0,0,.35)}
-  .obj.main{background:var(--ink);color:#fff;border-color:var(--ink)}
   .obj .badge{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--lime);color:var(--ink);padding:5px 10px;border-radius:6px;margin-bottom:18px}
   .obj svg.pic{width:72px;height:72px;margin-bottom:20px;color:var(--green)}
-  .obj.main svg.pic{color:var(--lime)}
   .obj h3{font-family:var(--head);font-weight:700;font-size:22px;line-height:1.25;margin-bottom:12px}
   .obj p{color:var(--muted)}
-  .obj.main p{color:#b4bdb8}
   .obj ul{list-style:none;margin-top:18px;display:grid;gap:8px;font-size:15px}
   .obj li{padding-left:18px;position:relative}
   .obj li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:2px;background:var(--green)}
-  .obj.main li::before{background:var(--lime)}
 
   /* services */
   .services{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
@@ -134,7 +130,7 @@
 
   /* about */
   .about{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
-  .portrait{aspect-ratio:4/5;border-radius:24px;background:var(--ink);position:relative;overflow:hidden;display:grid;place-items:center}
+  .portrait{aspect-ratio:4/5;border-radius:24px;background:var(--ink);position:relative;overflow:hidden}
   .portrait img.photo{width:100%;height:100%;object-fit:cover}
   .portrait .mono{font:800 120px/1 var(--head);color:var(--lime);letter-spacing:-.04em}
   .portrait .tag{position:absolute;left:20px;bottom:20px;right:20px;background:rgba(255,255,255,.95);border-radius:14px;padding:16px 18px}
@@ -235,7 +231,7 @@
 
   footer{background:#151a1c;color:#8d978f;padding:38px 0;font-size:14px}
   footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
-  footer .flogo{height:46px;width:auto;background:#fff;border-radius:8px;padding:6px 10px}
+  footer .flogo{height:78px;width:auto;background:#fff;border-radius:12px;padding:10px 16px}
 
   .float-tg{position:fixed;right:20px;bottom:20px;z-index:60;width:58px;height:58px;border-radius:50%;background:var(--green);display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(79,138,18,.8);transition:transform .2s}
   .float-tg:hover{transform:scale(1.08)}
@@ -251,7 +247,6 @@
     .menu-btn{display:grid;place-items:center}
     .services{grid-template-columns:repeat(2,1fr)}
     .objects{grid-template-columns:1fr 1fr}
-    .obj.main{grid-column:1/-1}
     .process{grid-template-columns:repeat(2,1fr);row-gap:40px}
     .process::before{display:none}
     .qual{grid-template-columns:1fr}
@@ -320,7 +315,7 @@
         </div>
         <div class="facts">
           <div class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 4 6v6c0 5 3.4 8.7 8 10 4.6-1.3 8-5 8-10V6z"/><path d="m9 12 2 2 4-4"/></svg>Досвід з 2010 року</div>
-          <div class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20h20M4 20V10l5 3V10l5 3V6h6v14"/></svg>Промисловість і цивільне будівництво</div>
+          <div class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20h20M4 20V10l5 3V10l5 3V6h6v14"/></svg>Промислове та цивільне будівництво</div>
           <div class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4h4"/></svg>Повний цикл</div>
           <div class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>Дистанційно по всій Україні</div>
         </div>
@@ -387,8 +382,7 @@
         <p class="sub">Основний напрям — промислові об'єкти. Також проектуємо громадські та житлові будівлі, нове будівництво й реконструкцію.</p>
       </div>
       <div class="objects">
-        <div class="obj main reveal">
-          <span class="badge">Основний напрям</span>
+        <div class="obj reveal">
           <svg class="pic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M4 58h56M8 58V30l12 8v-8l12 8v-8l12 8V14h10v44"/><path d="M44 14V6h6v8M16 46h6v6h-6zM28 46h6v6h-6z"/></svg>
           <h3>Промислові об'єкти</h3>
           <p>Будівлі та споруди виробничого призначення — з урахуванням технології, навантажень і вимог безпеки експлуатації.</p>
@@ -495,8 +489,7 @@
     <div class="wrap">
       <div class="about">
         <div class="portrait reveal">
-          <!-- Коли буде фото: замініть рядок нижче на <img class="photo" src="img/oleg.jpg" alt="Олег Яновський"> -->
-          <div class="mono">ОЯ</div>
+          <img class="photo" src="img/oleg.jpg" alt="Олег Яновський" width="720" height="900" loading="lazy">
           <div class="tag"><b>Олег Яновський</b><span>Сертифікований інженер-проектувальник</span></div>
         </div>
         <div class="reveal">
@@ -504,6 +497,7 @@
           <h2>Інженер, який веде проект від початку до кінця</h2>
           <p class="sub">Мене звати Олег Яновський. Я сертифікований інженер-проектувальник і працюю з командою професіоналів, яка виконує повний комплекс робіт з розробки проектної документації — для промислових, громадських і житлових об'єктів.</p>
           <div class="why">
+            <div style="grid-column:1/-1"><b>Освіта</b><span>Технічний університет, факультет ПГС (промислове та цивільне будівництво), магістр.</span></div>
             <div><b>Досвід і сертифікація</b><span>Проектую з 2010 року, кваліфікаційний сертифікат — з 2013 року.</span></div>
             <div><b>Команда професіоналів</b><span>Над кожним розділом працюють профільні фахівці.</span></div>
             <div><b>Дистанційно</b><span>Працюємо з замовниками по всій Україні — онлайн, без втрати якості.</span></div>
@@ -630,18 +624,18 @@
 
 <script>
   const W = [
-    {t:"Виробничий комплекс автомобільних рідин", l:"с. Павшино, Закарпатська обл.", c:"Промисловість", tags:["Генплан","Робочий проект","Будівництво"], cover:1,
-     i:[["pavshyno-3d","3D-вид комплексу (стадія РП)"],["pavshyno-1","Монтаж металокаркаса"],["pavshyno-2","Виробничий цех — готова підлога"],["pavshyno-3","Монтаж антресолі всередині цеху"]]},
+    {t:"Виробничий комплекс автомобільних рідин", l:"с. Павшино, Закарпатська обл.", c:"Промисловість", tags:["Генплан","Робочий проект","Будівництво"],
+     i:[["pavshyno-1","Монтаж металокаркаса"],["pavshyno-2","Виробничий цех — готова підлога"],["pavshyno-3","Монтаж антресолі всередині цеху"],["pavshyno-3d","3D-вид комплексу (стадія РП)"]]},
     {t:"Завод розливу мінеральної води", l:"Виробничий корпус з адміністративним блоком", c:"Промисловість", tags:["Генплан","Візуалізація","Збудовано"],
-     i:[["voda-1","Візуалізація: адмінкорпус і виробництво"],["voda-4","Збудований виробничий корпус"],["voda-3","Під'їзд і благоустрій території"],["voda-2","Вигляд з дороги"]]},
-    {t:"Мультифункціональний центр Другетів", l:"урочище «Старий Дренаж», с. Холмок", c:"Промисловість", tags:["Генплан","Робочий проект","Будівництво"], cover:3,
-     i:[["druget-3d","3D-вид будівлі (стадія РП)"],["druget-1","Монтаж збірного залізобетонного каркаса"],["druget-2","Фундаменти та колони"],["druget-3","Монтаж ригелів краном"]]},
+     i:[["voda-4","Збудований виробничий корпус"],["voda-3","В'їзд на територію"],["voda-2","Вигляд з дороги"],["voda-1","Візуалізація: адмінкорпус і виробництво"]]},
+    {t:"Мультифункціональний центр Другетів", l:"урочище «Старий Дренаж», с. Холмок", c:"Промисловість", tags:["Генплан","Робочий проект","Будівництво"],
+     i:[["druget-3","Монтаж ригелів краном"],["druget-1","Монтаж збірного залізобетонного каркаса"],["druget-2","Фундаменти та колони"],["druget-3d","3D-вид будівлі (стадія РП)"]]},
     {t:"Комплекс складських будівель", l:"с. Холмок, Ужгородський р-н", c:"Логістика", tags:["Генплан території","Візуалізація"],
      i:[["sklady-1","Загальний вигляд комплексу"],["sklady-3","Вигляд з боку залізниці"],["sklady-2","Генплан у 3D — вигляд зверху"]]},
     {t:"Склад для зберігання фундука", l:"Складська будівля з металевим навісом", c:"Агро · склад", tags:["Генплан","Склад з навісом","Збудовано"],
      i:[["gorikh-1","Складська будівля з навісом"],["gorikh-2","Металевий навіс з фермами"],["gorikh-3","Вигляд з висоти"]]},
     {t:"Реконструкція будівлі під магазин АТБ", l:"колишній магазин автозапчастин, СТО та їдальня", c:"Комерція", tags:["Реконструкція","3D-вид","Будівництво"],
-     i:[["atb-3d","Візуалізація головного фасаду"],["atb-3d-2","Візуалізація торця будівлі"],["atb-1","Монтаж металоконструкцій другого світла"],["atb-2","Хід реконструкції"]]}
+     i:[["atb-1","Монтаж металоконструкцій"],["atb-2","Хід реконструкції"],["atb-3d","Візуалізація головного фасаду"],["atb-3d-2","Візуалізація торця будівлі"]]}
   ];
   const cam = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg>';
   const grid = document.getElementById('worksGrid');
