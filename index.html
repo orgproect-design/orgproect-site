@@ -11,6 +11,7 @@
 <meta property="og:url" content="https://orgproect.com/">
 <meta property="og:image" content="https://orgproect.com/img/logo-orgproekt.png">
 <meta name="theme-color" content="#1d2326">
+<meta name="color-scheme" content="dark">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%231d2326'/><path d='M10 30 L34 14 L54 26' stroke='%2378b829' stroke-width='4' fill='none'/><text x='32' y='52' font-size='26' font-family='Arial Black,Arial' font-weight='900' fill='%2378b829' text-anchor='middle'>ОП</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -338,6 +339,43 @@
   @media (max-width:1100px){.sgroups,.support{grid-template-columns:1fr 1fr}.team{grid-template-columns:1fr}}
   @media (max-width:860px){.startsteps,.persons,.offices{grid-template-columns:1fr}.legal{flex-direction:column;align-items:flex-start}}
   @media (max-width:560px){.sgroups,.support,.people{grid-template-columns:1fr}.member{grid-template-columns:1fr}.member .ph{width:100%;max-width:260px}}
+
+  /* dark theme 2026-12 */
+  body{background:var(--ink);color:#f3f5f0}
+  header{background:rgba(29,35,38,.92)}
+  header.scrolled{border-color:rgba(255,255,255,.1);box-shadow:0 6px 24px -18px #000}
+  .links{color:#b9c3bd} .links a:hover{color:#fff}
+  .menu-btn{color:#fff}
+  .grid-bg{background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px)}
+  main > section + section{border-top:1px solid rgba(255,255,255,.07)}
+  .kicker{color:var(--lime)} .kicker::before{background:var(--lime)}
+  h1,h2,h3{color:#f3f5f0}
+  h1 em,.hero-slogan em{color:var(--lime)}
+  .hero-slogan{border-color:var(--lime)} .hero-slogan p{color:#f3f5f0}
+  .lead,.sub{color:#b9c3bd}
+  .btn-outline{border-color:rgba(255,255,255,.35);color:#fff}
+  .btn-outline:hover{background:var(--lime);border-color:var(--lime);color:var(--ink)}
+  .drawing .l{stroke:#e8ece6} .drawing .g{stroke:var(--lime)}
+  .drawing .ax circle{fill:var(--ink);stroke:#e8ece6} .drawing .ax text{fill:#e8ece6} .drawing .dim{fill:#b9c3bd}
+  .people > div{border-color:var(--lime)} .people span{color:#b9c3bd}
+  .fact,.obj,.svc,.sgroup,.member,.sstep,.why div,.spec,.cert,.work,.works-cta,.classes > div,.pill{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.14)}
+  .works-cta{border-style:dashed}
+  .fact svg,.obj svg.pic{color:var(--lime)}
+  .obj p,.svc p,.svc ul,.sgroup div span,.member .role,.sstep p,.why span,.work .loc,.cert small,.spec small,.works-cta p,.classes > div > span{color:#b9c3bd}
+  .works-cta b,.cert span,.spec,.why b,.member ul,.obj ul{color:#f3f5f0}
+  .svc .ic{background:rgba(143,209,42,.1)}
+  .svc .num,.sgroup div b,.member small,.sstep .num,.chip b{color:var(--lime)}
+  .obj li::before,.svc li::before,.member li::before,.why b::before{background:var(--lime)}
+  .sgroup div{border-color:rgba(255,255,255,.12)}
+  .svc:hover{border-color:var(--lime)}
+  .pill.on{background:var(--lime);border-color:var(--lime);color:var(--ink)}
+  .member .ph{background:#262e32}
+  .sstep.hl{background:var(--lime);border-color:var(--lime)} .sstep.hl h3,.sstep.hl .num,.sstep.hl p{color:var(--ink)}
+  .work .tags span{background:rgba(143,209,42,.12);color:var(--lime)}
+  .work .cover{background:#262e32}
+  .logo{border-color:rgba(255,255,255,.14)}
+  .slogan blockquote span{color:#fff}
+  @media (max-width:1100px){.links{background:var(--ink);border-color:rgba(255,255,255,.1)}}
   /* side rails: steel truss */
   @media (min-width:1100px){
     body{padding:0 64px}
@@ -354,7 +392,7 @@
 <header>
   <div class="wrap">
     <nav>
-      <a class="brand" href="#" aria-label="ОРГПРОЕКТ — на головну"><img src="img/logo-orgproekt.png" alt="ОРГПРОЕКТ — проектна організація" width="700" height="416"></a>
+      <a class="brand" href="#" aria-label="ОРГПРОЕКТ — на головну"><img src="img/logo-orgproekt-light.png" alt="ОРГПРОЕКТ — проектна організація" width="700" height="416"></a>
       <div class="links" id="links">
         <a href="#objects">Об'єкти</a>
         <a href="#services">Послуги</a>
@@ -379,10 +417,10 @@
         <h1>Проектуємо промислові, цивільні та <em>житлові об'єкти</em></h1>
         <p class="lead">Від вихідних даних і дозволів — до введення в експлуатацію. Разом із командою профільних фахівців виконуємо повний комплекс робіт з розробки та супроводу проектно-кошторисної документації.</p>
         <div class="people">
+          <div><b>Олег Яновський</b><span>Головний інженер проекту</span><a href="tel:+380506236017">+38 (050) 623-60-17</a></div>
           <!-- ГЛІБ: початок -->
           <div><b>Гліб Рудь</b><span>Керівник з супроводу проектів</span><a href="tel:+380995332092">+38 (099) 533-20-92</a></div>
           <!-- ГЛІБ: кінець -->
-          <div><b>Олег Яновський</b><span>Головний інженер проекту</span><a href="tel:+380506236017">+38 (050) 623-60-17</a></div>
         </div>
         <div class="cta">
           <a class="btn btn-green" href="https://t.me/yan_oleg" target="_blank" rel="noopener">
@@ -573,6 +611,11 @@
         <p class="sub">Разом із командою профільних фахівців виконуємо повний комплекс робіт з розробки та супроводу проектно-кошторисної документації для промислових, громадських і житлових об'єктів.</p>
       </div>
       <div class="team">
+        <div class="member reveal">
+          <img class="ph" src="img/oleg.jpg" alt="Олег Яновський" width="800" height="1000" loading="lazy">
+          <div><small>Проектування</small><h3>Олег Яновський</h3><div class="role">Головний інженер проекту</div>
+          <ul><li>Сертифікований інженер, серія АР № 009293</li><li>Досвід у проектуванні понад 15 років</li><li>Магістр ПГС — промислове та цивільне будівництво</li></ul></div>
+        </div>
         <!-- ГЛІБ: початок -->
         <div class="member reveal">
           <div class="ph" role="img" aria-label="Гліб Рудь">ГР</div>
@@ -580,11 +623,6 @@
           <ul><li>Вихідні дані, дозволи, ЄДЕССБ</li><li>Експертиза та нагляд</li><li>Введення в експлуатацію</li></ul></div>
         </div>
         <!-- ГЛІБ: кінець -->
-        <div class="member reveal">
-          <img class="ph" src="img/oleg.jpg" alt="Олег Яновський" width="800" height="1000" loading="lazy">
-          <div><small>Проектування</small><h3>Олег Яновський</h3><div class="role">Головний інженер проекту</div>
-          <ul><li>Сертифікований інженер, серія АР № 009293</li><li>Досвід у проектуванні понад 15 років</li><li>Магістр ПГС — промислове та цивільне будівництво</li></ul></div>
-        </div>
       </div>
       <div class="qual">
         <div class="reveal">
@@ -626,8 +664,6 @@
         <div class="logo full"><img src="img/clients/multiplex.png" alt="Multiplex" loading="lazy"></div>
         <div class="logo" style="background:#000;border-color:#000"><img src="img/clients/filmax.png" alt="Filmax" loading="lazy"></div>
         <div class="logo full"><img src="img/clients/luxwash.png" alt="LuxWash" loading="lazy"></div>
-        <div class="logo pad-s"><img src="img/clients/coffeepanda.png" alt="Coffee Panda" loading="lazy"></div>
-        <div class="logo"><img src="img/clients/karbonit.png" alt="KARBONIT" loading="lazy"></div>
         <div class="logo pad-s"><img src="img/clients/shag.png" alt="Комп'ютерна академія ШАГ" loading="lazy"></div>
       </div>
       <div class="partners reveal">
@@ -679,10 +715,10 @@
       </div>
       <div class="reveal">
         <div class="persons">
+          <div class="person"><b>Олег Яновський</b><span>Головний інженер проекту</span><a href="tel:+380506236017">+38 (050) 623-60-17</a><a href="mailto:orgproect@gmail.com">orgproect@gmail.com</a><a href="https://t.me/yan_oleg" target="_blank" rel="noopener">Telegram @yan_oleg</a></div>
           <!-- ГЛІБ: початок -->
           <div class="person"><b>Гліб Рудь</b><span>Керівник з супроводу проектів</span><a href="tel:+380995332092">+38 (099) 533-20-92</a><a href="mailto:Gleb-45838@ukr.net">Gleb-45838@ukr.net</a></div>
           <!-- ГЛІБ: кінець -->
-          <div class="person"><b>Олег Яновський</b><span>Головний інженер проекту</span><a href="tel:+380506236017">+38 (050) 623-60-17</a><a href="mailto:orgproect@gmail.com">orgproect@gmail.com</a><a href="https://t.me/yan_oleg" target="_blank" rel="noopener">Telegram @yan_oleg</a></div>
         </div>
         <div class="offices">
           <div><small>Офіс · Івано-Франківськ</small><span>вул. Сахарова, 23, простір «Поле», 2 поверх</span></div>
